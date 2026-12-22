@@ -1,0 +1,32 @@
+name: Validar Python
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar Python 3
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Executar testes unitários
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -v
+
+      - name: Testar execução CLI com arquivos de exemplo
+        run: |
+          python3 src/analisador.py \
+            --csv samples/chamados_exemplo.csv \
+            --log samples/aplicacao_exemplo.log \
+            --out /tmp/relatorio_ci.md
+          test -s /tmp/relatorio_ci.md
