@@ -1,0 +1,6 @@
+2026-12-10 09:00:01 INFO Serviço de integração iniciado na instância 1
+2026-12-10 09:12:44 WARN Timeout ao consultar fila 30 (tentativa 1)
+2026-12-10 09:15:10 ERROR Falha de validação fiscal no lote 4421
+2026-12-10 09:18:02 ERROR Falha de validação fiscal no lote 4422
+2026-12-10 09:25:30 CRITICAL Conexão com banco encerrada inesperadamente
+2026-12-10 09:30:00 INFO Reprocessamento concluído com sucesso
